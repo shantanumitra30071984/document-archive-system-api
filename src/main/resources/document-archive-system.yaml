@@ -1,0 +1,154 @@
+openapi: 3.0.1
+info:
+    title: Document Archive API
+    version: v1
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local development server
+tags:
+  - name: DocumentArchive
+    description: Operations related to document management
+paths:
+  /documents/archiveDocument:
+    post:
+      tags:
+        - DocumentArchive
+      operationId: archiveDocument
+      summary: Archive a document
+      description: Archives a document by its ID and returns the archived document details.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiArchiveDocumentMetaDataRequest'
+      responses:
+        '200':
+          description: Document archived successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiArchiveMetaDataResponse'
+        '400':
+          description: Bad request, invalid input data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errorCode:
+                    type: string
+                    description: The error code for the bad request
+                  errorMessage:
+                    type: string
+                    description: A message describing the error
+components:
+    schemas:
+        ApiArchiveDocumentMetaDataRequest:
+          type: object
+          properties:
+            Input:
+                $ref: '#/components/schemas/ApiArchiveDocumentMetaDataRequestInput'
+        ApiArchiveDocumentMetaDataRequestInput:
+          type: object
+          properties:
+            Row:
+              type: array
+              items:
+                $ref: '#/components/schemas/ApiArchiveDocumentMetaDataRow'
+        ApiArchiveDocumentMetaDataRow:
+          type: object
+          properties:
+            documentIdPrefix:
+                type: string
+                description: The unique identifier of the document to be archived
+            document:
+                type: string
+                description: The content of the document to be archived (e.g., base64 encoded string)
+            fileName:
+                type: string
+                description: The name of the file being archived
+            fileExtension:
+                type: string
+                description: The file extension of the document being archived (e.g., "pdf", "docx")
+            documentArchive:
+                $ref: '#/components/schemas/ApiArchiveDocumentMetaData'
+        ApiArchiveDocumentMetaData:
+          type: object
+          properties:
+            contractNumber:
+                type: string
+                description: The location where the document is archived (e.g., a URL or file path)
+            documentSubject:
+                type: string
+                description: The status of the archiving process (e.g., "pending", "completed", "failed")
+            direction:
+                type: string
+                description: The timestamp when the document was archived (e.g., in ISO 8601 format)
+            medium:
+                type: string
+                description: The user or system that initiated the archiving process
+            productCode:
+                type: string
+                description: The type of document being archived (e.g., "invoice", "contract")
+            documentCategory:
+                type: string
+                description: The category of the document being archived (e.g., "financial", "legal")
+            documentType:
+                type: string
+                description: The specific type of document being archived (e.g., "purchase order", "employment contract")
+            documentSubType:
+                type: string
+                description: The sub-type of the document being archived (e.g., "domestic", "international")
+            proposalID:
+                type: string
+                description: The identifier of the proposal associated with the document being archived (if applicable)
+            placeHolderID:
+                type: string
+                description: A placeholder identifier for the document being archived (if applicable)
+            insuredID:
+                type: string
+                description: The identifier of the insured party associated with the document being archived (if applicable)
+            intermediaryID:
+                type: string
+                description: The identifier of the intermediary associated with the document being archived (if applicable)
+            medicalFileNumber:
+                type: string
+                description: The medical file number associated with the document being archived (if applicable)
+            claimsFileID:
+                type: string
+                description: The claims file identifier associated with the document being archived (if applicable)
+            backOffice:
+                type: string
+                description: The back office system associated with the document being archived (if applicable)
+            confidentiality:
+                type: string
+                description: The confidentiality level of the document being archived (e.g., "public", "confidential", "restricted")
+            isSigned:
+                type: string
+                description: Indicates whether the document being archived is signed or not
+            packageID:
+                type: string
+                description: The identifier of the package associated with the document being archived (if applicable)
+            recipientID:
+                type: string
+                description: The identifier of the recipient associated with the document being archived (if applicable)
+
+
+
+        ApiArchiveMetaDataResponse:
+          type: object
+          properties:
+            document:
+              type: array
+              items:
+                $ref: '#/components/schemas/ApiArchiveMetaDataResponseRow'
+        ApiArchiveMetaDataResponseRow:
+            type: object
+            properties:
+                vaultID:
+                    type: string
+                    description: The unique identifier of the archived document
+                documentID:
+                    type: string
+                    description: The content of the archived document (e.g., base64 encoded string)
